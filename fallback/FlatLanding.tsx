@@ -1,5 +1,5 @@
 import { CREDITS, EARTH_FACTS, ENTITY_LINE, HERO, LABS, LEARN, SCHOOLS, SCIENCES } from '@/content/site';
-import { INCLUDED, PRICING, PRICING_TIERS, rupees } from '@/content/commerce';
+import { EVERYTHING_FREE, INCLUDED, INCLUDED_HEAD, PRICING, PRICING_TIERS, rupees } from '@/content/commerce';
 import { checkoutHref, labsHref, liteHref, schoolsHref, signInHref } from '@/lib/links';
 import { PaymentTrust } from '@/ui/PaymentTrust';
 import { ModeSwitcher } from './ModeSwitcher';
@@ -150,8 +150,14 @@ export function FlatLanding() {
               <article className={`flat-tier${t.featured ? ' flat-tier--pick' : ''}`} key={t.id}>
                 <p className="flat-tier__name">{t.name}</p>
                 <p className="flat-plan__price">
-                  <span className="flat-plan__cur">₹</span>
-                  {rupees(t.price)}
+                  {t.priceText ? (
+                    t.priceText
+                  ) : (
+                    <>
+                      <span className="flat-plan__cur">₹</span>
+                      {rupees(t.price)}
+                    </>
+                  )}
                   <span className="flat-plan__per">{t.per}</span>
                 </p>
                 <p className="flat-plan__term">{t.term}</p>
@@ -166,7 +172,7 @@ export function FlatLanding() {
           </div>
 
           <div className="flat-plan">
-            <p className="flat-tier__name">Both paid tiers include</p>
+            <p className="flat-tier__name">{INCLUDED_HEAD}</p>
             <ul className="flat-plan__included">
               {INCLUDED.map((f) => (
                 <li key={f}>{f}</li>
@@ -174,7 +180,10 @@ export function FlatLanding() {
             </ul>
           </div>
 
-          <PaymentTrust className="flat-trust" />
+          {/* Who takes the card, said where the price is. While nothing is
+              charged there is no card to reassure anybody about, and a payment
+              badge under a free offer invites the suspicion it exists to settle. */}
+          {!EVERYTHING_FREE && <PaymentTrust className="flat-trust" />}
 
           <p className="flat-plan__note">
             {PRICING.note} {PRICING.rise} <a href={liteHref('pricing-detail')}>{PRICING.secondary}</a> · Already have an

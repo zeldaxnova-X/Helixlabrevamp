@@ -124,18 +124,62 @@ export const ANNUAL_SAVING_RUPEES = (MONTHLY_PLAN.amountPaise * 12 - ANNUAL_PLAN
 export const ANNUAL_PER_MONTH_RUPEES = Math.round(ANNUAL_PLAN.amountPaise / 12) / 100;
 
 /**
+ * Everything is free, for everyone, until Q2 2027.
+ *
+ * Not a deleted price list — a switch held open deliberately. The tiers below
+ * keep their real figures so that turning this off restores the whole pricing
+ * surface exactly as it was: the plan cards, the checkout, the policy page and
+ * the structured data all read from the same constants either way.
+ *
+ * While it is on, no deployment may state a price to a visitor. That is the
+ * point of putting it here rather than editing three sites: a marketing page
+ * still advertising a monthly fee while the product gives everything away is
+ * the same class of error the FINGERPRINT check exists to catch, and it is the
+ * more embarrassing direction to get it wrong in.
+ *
+ * Saying "subject to our terms" where the offer is made is what keeps a later
+ * price honest. A free preview that never said it was a preview is a promise
+ * somebody will reasonably expect you to keep.
+ */
+export const EVERYTHING_FREE = true;
+
+/** When the free preview is currently expected to end. Shown wherever it is offered. */
+export const FREE_UNTIL = 'Q2 2027';
+
+/** The offer, in the fewest words that are still true. */
+export const FREE_HEADLINE = 'Every lab is free';
+
+/** The offer with its one condition — an account — and its end date. */
+export const FREE_SUBLINE =
+  `Every lab, every subject, every age group — free until ${FREE_UNTIL}. All you need is an account.`;
+
+/**
+ * The terms line that has to sit wherever the free offer is made.
+ *
+ * It does two jobs: it tells somebody plainly that this is a preview with an
+ * end date, and it leaves room to charge afterwards without anybody being able
+ * to say they were told otherwise.
+ */
+export const FREE_TERMS_NOTE =
+  `Free until ${FREE_UNTIL}, subject to our terms. Charges may apply after that, and we will say so here before anything changes. Nothing is ever taken from an account without a payment you make yourself.`;
+
+/**
  * What every page says about the price changing.
  *
- * These are introductory figures and they will go up. Saying so where the
- * price is shown is both fairer and safer than letting somebody discover it
- * at the next renewal — and because nothing here auto-renews, a rise can
- * never take money from an account that was not expecting it.
+ * While the preview is on this is the free-access wording; with it off, the
+ * introductory-price wording returns unchanged. Either way, saying it where
+ * the offer is made is both fairer and safer than letting somebody discover
+ * it later — and because nothing auto-renews, a rise can never take money
+ * from an account that was not expecting it.
  */
-export const PRICE_NOTICE =
-  'These are introductory prices and may increase in future. You are only ever charged the figure shown at checkout, and a period you have already paid for is never repriced.';
+export const PRICE_NOTICE = EVERYTHING_FREE
+  ? FREE_TERMS_NOTE
+  : 'These are introductory prices and may increase in future. You are only ever charged the figure shown at checkout, and a period you have already paid for is never repriced.';
 
 /** The one line that says what the free tier is, wherever it is offered. */
-export const FREE_NOTICE = 'Start free with one physics lab — no card, no time limit.';
+export const FREE_NOTICE = EVERYTHING_FREE
+  ? FREE_SUBLINE
+  : 'Start free with one physics lab — no card, no time limit.';
 
 /**
  * Every figure above in one string.
@@ -144,4 +188,6 @@ export const FREE_NOTICE = 'Start free with one physics lab — no card, no time
  * one comparison rather than a dozen, and so that adding a tier or changing
  * a term here can never be silently missed by the check.
  */
-export const FINGERPRINT = PLANS.map((p) => `${p.id}:${p.amountPaise}:${CURRENCY}:${p.days}`).join('|');
+export const FINGERPRINT =
+  PLANS.map((p) => `${p.id}:${p.amountPaise}:${CURRENCY}:${p.days}`).join('|') +
+  `|free:${EVERYTHING_FREE ? FREE_UNTIL : 'no'}`;

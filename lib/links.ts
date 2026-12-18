@@ -20,6 +20,8 @@
  * the buttons may now go where they always should have — at the real thing.
  */
 
+import { EVERYTHING_FREE } from '@/shared/plan';
+
 const trim = (u: string) => u.replace(/\/+$/, '');
 
 export const SELF = trim(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://journey.helixlabs.pro');
@@ -41,6 +43,10 @@ function tagged(base: string, path: string, params: Record<string, string>) {
  * from its own copy of shared/plan.ts and never from this link.
  */
 export function checkoutHref(source: string, extra: Record<string, string> = {}) {
+  // While everything is free there is no order to open, so carrying a plan
+  // across and landing on /billing would walk somebody into a page whose only
+  // job is to tell them there is nothing to buy. Sign in, then the labs.
+  if (EVERYTHING_FREE) return tagged(APP, '/sign-in', { from: `journey:${source}` });
   return tagged(APP, '/sign-in', { plan: 'monthly', from: `journey:${source}`, next: '/billing', ...extra });
 }
 

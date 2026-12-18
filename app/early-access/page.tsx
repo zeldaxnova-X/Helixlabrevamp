@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HERO, SCHOOLS } from '@/content/site';
-import { SUPPORT_EMAIL } from '@/content/commerce';
+import { EVERYTHING_FREE, FREE_UNTIL, SUPPORT_EMAIL } from '@/content/commerce';
 import { liteHref } from '@/lib/links';
 
 /**
@@ -37,16 +37,35 @@ export default function SchoolsPage() {
         <h1 className="gate-page__title">{SCHOOLS.title}</h1>
         <p className="gate-page__lede">{SCHOOLS.blurb}</p>
         <p className="gate-page__note">
-          Pricing for schools is worked out per seat and depends on the size of the cohort, so there is no button for
-          it. Tell us the school, the year groups and roughly how many students, and a person will write back with a
-          quote.
+          {EVERYTHING_FREE ? (
+            <>
+              While the labs are free, so is a whole classroom of them — free until {FREE_UNTIL}, on the same terms as
+              everybody else&rsquo;s. Tell us the school, the year groups and roughly how many students, and a person
+              will set the accounts up.
+            </>
+          ) : (
+            <>
+              Pricing for schools is worked out per seat and depends on the size of the cohort, so there is no button
+              for it. Tell us the school, the year groups and roughly how many students, and a person will write back
+              with a quote.
+            </>
+          )}
         </p>
         <a className="btn btn--primary btn--lg" href={`mailto:${SUPPORT_EMAIL}?subject=${subject}`}>
           Email {SUPPORT_EMAIL}
         </a>
         <p className="gate-page__note">
-          Buying for one learner instead? <Link href="/#pricing">The subscription is on the main page</Link>, or see the{' '}
-          <a href={liteHref('schools-page')}>full pricing and FAQ</a>.
+          {EVERYTHING_FREE ? (
+            <>
+              Just one learner? <Link href="/#pricing">Free access is on the main page</Link>, or see the{' '}
+              <a href={liteHref('schools-page')}>labs and the questions people ask</a>.
+            </>
+          ) : (
+            <>
+              Buying for one learner instead? <Link href="/#pricing">The subscription is on the main page</Link>, or see
+              the <a href={liteHref('schools-page')}>full pricing and FAQ</a>.
+            </>
+          )}
         </p>
       </div>
     </main>
